@@ -1,6 +1,6 @@
 # Projeto: Oliveira's Negócios Imobiliários
 
-Site da Oliveira's Negócios Imobiliários (generalista: compra, venda e locação). Por enquanto a única corretora listada é a Giselly Oliveira; o Alex Oliveira (dono do projeto) entra como corretor quando o CRECI dele sair. Textos do site na 1ª pessoa do plural ("nós"). No ar em https://aoliveiracorretor.com.br (push na `main` = publica na Netlify). Responda sempre em português.
+Site da Oliveira's Negócios Imobiliários (generalista: compra, venda e locação). Por enquanto a única corretora listada é a Giselly Oliveira; o Alex Oliveira (dono do projeto) entra como corretor quando o CRECI dele sair. Textos do site na 1ª pessoa do plural ("nós"). No ar em https://oliveirasnegociosimob.com.br (push na `main` = publica na Netlify; projeto Netlify `oliveirasnegociosimob`, DNS na Netlify). O domínio antigo aoliveiracorretor.com.br (e www) é domain alias no Netlify e redireciona 301 para o novo via `public/_redirects`; manter os dois enquanto o antigo estiver pago. Responda sempre em português.
 
 ## Stack
 - Astro 5 (site estático) — páginas em `src/pages`, layout em `src/layouts/Base.astro`
@@ -46,7 +46,6 @@ Site da Oliveira's Negócios Imobiliários (generalista: compra, venda e locaç�
 ## Pendências
 - Preencher CRECI + WhatsApp da Giselly em `CORRETORES`
 - Quando o CRECI do Alex sair: voltar o Alex para `CORRETORES` e para o `config.yml`
-- Domínio oliveirasnegociosimob.com.br: o usuário vai registrar; depois apontar o DNS na Netlify, trocar `site` no `astro.config.mjs` e redirecionar o domínio antigo
 - Pedir os arquivos vetoriais (SVG) da logo nova a quem fez, para impressão
-- E-mail do domínio (contato@aoliveiracorretor.com.br)
+- E-mail do domínio (contato@oliveirasnegociosimob.com.br)
 - Instagram: bio, templates de post nas cores da marca, posts semanais

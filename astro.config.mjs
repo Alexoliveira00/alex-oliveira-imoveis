@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// Domínio oficial (registrado no Registro.br em 2026-11-09)
+// Domínio oficial desde 2026-11-28 (registrado no Registro.br em 2026-11-27).
+// O antigo, aoliveiracorretor.com.br, redireciona para este (ver public/_redirects).
 export default defineConfig({
-  site: 'https://aoliveiracorretor.com.br',
+  site: 'https://oliveirasnegociosimob.com.br',
 });
