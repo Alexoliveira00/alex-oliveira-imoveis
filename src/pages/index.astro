@@ -7,7 +7,8 @@ import { SITE, waLink } from '../config';
 
 const todos = (await getCollection('imoveis')).sort((a, b) => +b.data.data - +a.data.data);
 const destaques = todos.filter((i) => i.data.destaque && i.data.disponivel).slice(0, 6);
-const capa = destaques[0]?.data.capa ?? '/uploads/exemplo-1.svg';
+// sem destaque: usa a capa do imóvel mais recente; sem nenhum imóvel: a logo
+const capa = destaques[0]?.data.capa ?? todos.find((i) => i.data.disponivel)?.data.capa ?? '/logo-oliveiras.png';
 ---
 <Base>
   <section class="hero">

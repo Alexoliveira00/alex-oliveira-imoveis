@@ -4,19 +4,20 @@ Site da Oliveira's Negócios Imobiliários (generalista: compra, venda e locaç�
 
 ## Stack
 - Astro 5 (site estático) — páginas em `src/pages`, layout em `src/layouts/Base.astro`
-- Imóveis são arquivos Markdown em `src/content/imoveis/` (schema em `src/content.config.ts`)
-- Painel Decap CMS em `public/admin/` (config.yml precisa espelhar o schema)
+- Imóveis vêm do **Painel Oliveira's** (painel.oliveirasnegociosimob.com.br, Supabase, projeto em `Projetos\oliveiras-painel`). `src/content.config.ts` tem um loader que lê a view `imoveis_site` na hora do build (só campos públicos, só `publicado`). Sem resposta do painel o build falha de propósito (Netlify mantém o deploy anterior).
+- O painel dispara um build hook da Netlify quando um imóvel muda. O Decap CMS (/admin) foi removido.
+- Para testar o build sem o painel: `IMOVEIS_API_URL=<url que devolve o JSON da view> npx astro build`.
 - Hospedagem: Netlify (grátis), build `npm run build`, saída `dist`
 - Dados da marca (`SITE`: nome, cidade, WhatsApp da empresa, e-mail, Instagram) e dos corretores (`CORRETORES`) centralizados em `src/config.ts`
 
 ## Corretores (desde 2026-11-25; só a Giselly desde 2026-11-27)
-- Só entra em `CORRETORES` quem tem CRECI. Hoje: só `giselly` (CRECI e WhatsApp dela ainda não informados). O Alex está comentado em `src/config.ts`, com a bio dele, pronto para voltar: descomentar, preencher o CRECI e adicionar a opção `alex` em `public/admin/config.yml`.
+- Só entra em `CORRETORES` quem tem CRECI. Hoje: só `giselly` (CRECI e WhatsApp dela ainda não informados). O Alex está comentado em `src/config.ts`, com a bio dele, pronto para voltar: descomentar e preencher o CRECI. O `corretor` de cada imóvel vem do painel como o primeiro nome em minúsculas ("giselly", "alex"); se não estiver em `CORRETORES`, cai no primeiro.
 - `CORRETORES` é uma lista; cada um tem `id`, `nome`, `creci`, `whatsapp` e `bio` (opcional, aparece na página Sobre).
 - `SITE.whatsapp` (hoje o número do Alex) é o WhatsApp da empresa: botão flutuante, botões gerais, rodapé "Fale com a gente" e quem não tem WhatsApp próprio. Mensagem neutra ("Olá! …").
 - Cada imóvel tem o campo `corretor` (o `id`; imóveis sem o campo ficam com o 1º da lista, hoje a Giselly). A página do imóvel mostra "Responsável pelo anúncio", o nome, o CRECI e o botão de WhatsApp: "Falar com <primeiro nome>" se a pessoa tem WhatsApp próprio; senão "Quero saber mais", com saudação neutra, para o WhatsApp da empresa.
 - `creci` vazio esconde a linha de CRECI daquela pessoa. `whatsapp` vazio esconde o botão dela no rodapé e na página Sobre.
 - Rodapé e página Sobre listam todos; o título é "Responsável" com uma pessoa e "Corretores" com mais de uma.
-- Para adicionar alguém: novo item em `CORRETORES` E nova opção no campo `corretor` de `public/admin/config.yml` (mesmo `id`). Nunca mudar o `id` de quem já tem imóvel cadastrado.
+- Para adicionar alguém: novo item em `CORRETORES` com `id` = primeiro nome em minúsculas, sem acento (igual ao nome do corretor no painel).
 - Textos neutros quanto a gênero nos rótulos ("Responsável pelo anúncio", "CRECI …"), porque há corretor e corretora.
 
 ## Identidade visual (não mudar sem pedir) — preto e dourado, desde 2026-11-11
@@ -41,7 +42,7 @@ Site da Oliveira's Negócios Imobiliários (generalista: compra, venda e locaç�
 - Todo anúncio precisa mostrar o número do CRECI do corretor responsável (exigência legal)
 - Contato principal é o WhatsApp (de cada corretor no imóvel dele)
 - Mantenha o site leve e funcionando bem no celular
-- Ao mudar campos de imóvel, atualize o schema E o `public/admin/config.yml`
+- Ao mudar campos de imóvel: tabela `imoveis` + view `imoveis_site` no painel E o schema/loader em `src/content.config.ts`
 
 ## Pendências
 - Preencher CRECI + WhatsApp da Giselly em `CORRETORES`

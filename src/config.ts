@@ -53,3 +53,10 @@ export const waLink = (msg: string, corretor?: Corretor) =>
 
 export const brl = (v: number) =>
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+// ===== PAINEL (de onde vêm os imóveis) =====
+// Chave 'publishable': feita para ficar pública; só lê a lista de imóveis publicados.
+export const PAINEL = {
+  url: 'https://jacnxwwmavxjlnqdmhno.supabase.co',
+  chave: 'sb_publishable_V6i_I-Mj9WV71TUOSSjgBQ_zu-_XeLu',
+};
