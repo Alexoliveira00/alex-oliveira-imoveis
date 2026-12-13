@@ -18,7 +18,8 @@ const corretor = corretorPorId(d.corretor);
 const temWhats = Boolean(corretor.whatsapp);
 const msg = `${temWhats ? `Olá, ${primeiroNome(corretor)}!` : 'Olá!'} Tenho interesse no imóvel "${d.titulo}" (${d.bairro}). ${url}`;
 const ficha = [
-  ['Tipo', d.tipo], ['Área', `${d.area} m²`],
+  ['Tipo', d.tipo],
+  d.area > 0 ? ['Área', `${d.area} m²`] : null,
   d.quartos ? ['Quartos', d.quartos] : null,
   d.banheiros ? ['Banheiros', d.banheiros] : null,
   d.vagas ? ['Vagas', d.vagas] : null,

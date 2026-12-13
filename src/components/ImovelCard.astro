@@ -17,7 +17,7 @@ const d = imovel.data;
       {d.quartos > 0 && <li>{d.quartos} {d.quartos === 1 ? 'quarto' : 'quartos'}</li>}
       {d.banheiros > 0 && <li>{d.banheiros} {d.banheiros === 1 ? 'banheiro' : 'banheiros'}</li>}
       {d.vagas > 0 && <li>{d.vagas} {d.vagas === 1 ? 'vaga' : 'vagas'}</li>}
-      <li>{d.area} m²</li>
+      {d.area > 0 && <li>{d.area} m²</li>}
     </ul>
     <p class="preco">{brl(d.preco)}{d.finalidade === 'Aluguel' && <small> /mês</small>}</p>
   </div>
