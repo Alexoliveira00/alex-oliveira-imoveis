@@ -29,7 +29,10 @@ const ficha = [
     <a class="voltar" href="/imoveis/">Todos os imóveis</a>
     <div class="cols">
       <div class="galeria">
-        <img id="foto-principal" class="principal" src={fotos[0]} alt={d.titulo} width="1200" height="800" />
+        <button type="button" id="ampliar" class="ampliar" data-fotos={JSON.stringify(fotos)} aria-label="Ver fotos em tela cheia">
+          <img id="foto-principal" class="principal" src={fotos[0]} alt={d.titulo} width="1200" height="800" />
+          <span class="ampliar-selo" aria-hidden="true">⤢ Ampliar{fotos.length > 1 ? ` · ${fotos.length} fotos` : ''}</span>
+        </button>
         {fotos.length > 1 && (
           <div class="miniaturas">
             {fotos.map((f, i) => (
@@ -61,12 +64,18 @@ const ficha = [
 </Base>
 
 <script>
+  import { abrirVisualizador } from '../../scripts/visualizador';
   const principal = document.getElementById('foto-principal') as HTMLImageElement | null;
+  const ampliar = document.getElementById('ampliar') as HTMLButtonElement | null;
   const botoes = document.querySelectorAll<HTMLButtonElement>('.miniaturas button');
-  botoes.forEach((b) => b.addEventListener('click', () => {
+  let atual = 0;
+  botoes.forEach((b, i) => b.addEventListener('click', () => {
     if (principal && b.dataset.src) principal.src = b.dataset.src;
+    atual = i;
     botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   }));
+  // toque/clique na foto: tela cheia com zoom
+  ampliar?.addEventListener('click', () => abrirVisualizador(JSON.parse(ampliar.dataset.fotos || '[]'), atual, { voltarFecha: true }));
 </script>
 
 <style>
@@ -74,7 +83,10 @@ const ficha = [
   .voltar { display: inline-block; margin-bottom: 1.2rem; font-size: .95rem; }
   .voltar::before { content: '‹ '; }
   .cols { display: grid; gap: 2.5rem; grid-template-columns: 1.6fr 1fr; align-items: start; }
-  .galeria { min-width: 0; } /* sem isso a fileira de miniaturas estica a coluna e a foto sai da tela */
+  .galeria { min-width: 0; }
+  .ampliar { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6px; }
+  .ampliar-selo { position: absolute; right: .6rem; bottom: .6rem; background: rgba(20, 20, 20, .8); color: var(--marfim); border: 1px solid var(--dourado-escuro); border-radius: 999px; padding: .3rem .75rem; font-size: .8rem; pointer-events: none; }
+  .ampliar:hover .ampliar-selo, .ampliar:focus-visible .ampliar-selo { border-color: var(--dourado); } /* sem isso a fileira de miniaturas estica a coluna e a foto sai da tela */
   .principal { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; background: var(--superficie-2); }
   .miniaturas { display: flex; gap: .6rem; margin-top: .7rem; overflow-x: auto; }
   .miniaturas button { padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; flex: none; width: 96px; }
