@@ -6,6 +6,8 @@ Site da Oliveira's Negócios Imobiliários (generalista: compra, venda e locaç�
 - Astro 5 (site estático) — páginas em `src/pages`, layout em `src/layouts/Base.astro`
 - Imóveis vêm do **Painel Oliveira's** (painel.oliveirasnegociosimob.com.br, Supabase, projeto em `Projetos\oliveiras-painel`). `src/content.config.ts` tem um loader que lê a view `imoveis_site` na hora do build (só campos públicos, só `publicado`). Sem resposta do painel o build falha de propósito (Netlify mantém o deploy anterior).
 - O painel dispara um build hook da Netlify quando um imóvel muda. O Decap CMS (/admin) foi removido.
+- Arquivos para os portais (VRSync): `src/pages/feeds/[portal].xml.ts` gera /feeds/grupo-olx.xml, /feeds/chaves-na-mao.xml e /feeds/imovelweb.xml a partir da view `imoveis_portais` (só publicados + disponíveis + marcados na tela Divulgar do painel). Teste sem o painel: `PORTAIS_API_URL=<url do JSON>`.
+- Links de anúncio com `?utm_source=...`: script no fim de `Base.astro` guarda a origem na visita e acrescenta "(Vi no Instagram · campanha)" nas mensagens de WhatsApp. `public/_headers` libera fotos e logo para o painel montar as imagens de anúncio.
 - Para testar o build sem o painel: `IMOVEIS_API_URL=<url que devolve o JSON da view> npx astro build`.
 - Hospedagem: Netlify (grátis), build `npm run build`, saída `dist`
 - Dados da marca (`SITE`: nome, cidade, WhatsApp da empresa, e-mail, Instagram) e dos corretores (`CORRETORES`) centralizados em `src/config.ts`

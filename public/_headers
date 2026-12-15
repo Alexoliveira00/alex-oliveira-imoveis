@@ -1,0 +1,10 @@
+# Fotos e logo: o painel usa para montar as imagens de anúncio (precisa de permissão entre sites)
+/uploads/*
+  Access-Control-Allow-Origin: *
+/logo-monograma.png
+  Access-Control-Allow-Origin: *
+
+# Arquivos dos portais: sempre a versão mais nova
+/feeds/*
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=0, must-revalidate

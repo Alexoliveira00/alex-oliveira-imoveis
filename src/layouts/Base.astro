@@ -68,5 +68,29 @@ const ativo = (p: string) => (p === '/' ? caminho === '/' : caminho.startsWith(p
     </div>
   </footer>
   <a class="whats-fixo" href={waLink('Olá! Vim pelo site.')} aria-label="Conversar no WhatsApp"><WhatsIcon /></a>
+  <script>
+    // Veio por um link de anúncio (?utm_source=instagram&utm_campaign=...)? Guarda a origem na visita
+    // e acrescenta nas mensagens de WhatsApp, para saber de onde veio o contato.
+    const NOMES: Record<string, string> = {
+      instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', meta: 'anúncio do Instagram/Facebook',
+      'grupo-olx': 'ZAP/Viva Real/OLX', 'chaves-na-mao': 'Chaves na Mão', imovelweb: 'Imovelweb', quintoandar: 'QuintoAndar',
+    };
+    const q = new URLSearchParams(location.search);
+    if (q.get('utm_source')) {
+      sessionStorage.setItem('origem', JSON.stringify({ fonte: q.get('utm_source'), campanha: q.get('utm_campaign') || '', anuncio: q.get('utm_content') || '' }));
+    }
+    const salva = sessionStorage.getItem('origem');
+    if (salva) {
+      const o = JSON.parse(salva) as { fonte: string; campanha: string; anuncio: string };
+      const nome = NOMES[o.fonte] || o.fonte;
+      const codigo = [o.campanha, o.anuncio].filter(Boolean).join('/');
+      const rodape = `\n\n(Vi no ${nome}${codigo ? ` · ${codigo}` : ''})`;
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((a) => {
+        const u = new URL(a.href);
+        u.searchParams.set('text', (u.searchParams.get('text') || '') + rodape);
+        a.href = u.href;
+      });
+    }
+  </script>
 </body>
 </html>
